@@ -395,6 +395,7 @@ html[dir="ltr"] .link-arrow:hover::after { transform: translateX(4px); }
 }
 html[dir="ltr"] .mobile-menu { transform: translateX(100%); }
 .mobile-menu.is-open { transform: translateX(0); }
+html[dir="ltr"] .mobile-menu.is-open { transform: translateX(0); }
 /* The transform (slide) lives on .mobile-menu; the backdrop-filter, blur,
    and scroll container live on this separate, non-transformed child layer.
    Combining backdrop-filter + transform + overflow on the SAME element is a
