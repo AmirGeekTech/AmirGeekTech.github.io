@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-This is a personal portfolio site, not a versioned library — the version currently deployed at [amirgeektech.com](https://amirgeektech.com) (i.e., the latest commit on `main`) is the only one considered "supported."
+This is a personal portfolio site, not a versioned library — the version currently deployed at [amirgeektech.online](https://amirgeektech.online) (i.e., the latest commit on `main`) is the only one considered "supported."
 
 ## Reporting a Vulnerability
 

@@ -6,7 +6,7 @@
 
 A trilingual (Persian / English / Arabic), fully static, dependency-free personal portfolio — plain HTML5, CSS3, and vanilla JavaScript. No build step, no framework, no server required.
 
-[Live Site](https://amirgeektech.com) · [Résumé](https://amirgeektech.com/resume.html) · [Support](https://amirgeektech.com/donation.html)
+[Live Site](https://amirgeektech.online) · [Résumé](https://amirgeektech.online/resume.html) · [Support](https://amirgeektech.online/donation.html)
 
 </div>
 

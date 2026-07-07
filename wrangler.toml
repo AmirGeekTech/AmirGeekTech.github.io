@@ -14,5 +14,5 @@ not_found_handling = "none" # the Worker itself handles 404s (see index.js)
 
 # Custom domain / route example (uncomment and edit once your zone is ready):
 # [[routes]]
-# pattern = "amirgeektech.com/*"
-# zone_name = "amirgeektech.com"
+# pattern = "amirgeektech.online/*"
+# zone_name = "amirgeektech.online"
