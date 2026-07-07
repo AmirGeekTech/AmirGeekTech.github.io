@@ -1,0 +1,29 @@
+name: ✨ Feature / Improvement Suggestion
+description: Suggest an improvement (note the project scope in CONTRIBUTING.md)
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please note this is a personal portfolio site (see `CONTRIBUTING.md` for scope) — content/design changes likely won't be accepted, but technical improvements (performance, accessibility, cross-browser fixes) are welcome.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: "e.g. Lighthouse flags a missing aria-label on the language toggle."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

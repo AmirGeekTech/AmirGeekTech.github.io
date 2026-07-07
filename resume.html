@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رزومه | امیرمحمد محمدی (امیرگیک)</title>
+<meta name="description" content="رزومه‌ی کامل امیرمحمد محمدی (امیرگیک) — مهندس نرم‌افزار، توسعه‌دهنده فول‌استک، مهندس هوش مصنوعی و اتوماسیون، متخصص شبکه و امنیت.">
+<link rel="icon" href="assets/images/avatar-logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">رفتن به محتوای اصلی</a>
+
+<div class="trace-line" aria-hidden="true">
+  <svg class="trace-line__svg" viewBox="0 0 2 1000" preserveAspectRatio="none">
+    <path class="trace-line__path" d="M1,0 L1,1000" />
+  </svg>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="siteHeader">
+  <div class="header__inner container">
+    <a href="index.html" class="logo" aria-label="AmirGeek — بازگشت به خانه">
+      <span class="logo__mark" aria-hidden="true">
+        <img src="assets/images/avatar-logo.webp" alt="" width="36" height="36">
+      </span>
+      <span class="logo__text">Amir<span class="logo__accent">Geek</span></span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="ناوبری اصلی">
+      <ul class="nav__list">
+        <li><a href="index.html#home" class="nav__link" data-i18n="nav.home">خانه</a></li>
+        <li><a href="index.html#expertise" class="nav__link" data-i18n="nav.expertise">تخصص‌ها</a></li>
+        <li><a href="index.html#projects" class="nav__link" data-i18n="nav.projects">پروژه‌ها</a></li>
+        <li><a href="index.html#contact" class="nav__link" data-i18n="nav.contact">تماس</a></li>
+        <li><a href="donation.html" class="nav__link" data-i18n="nav.donate">حمایت</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <div class="lang-toggle" role="group" aria-label="انتخاب زبان">
+        <button type="button" class="lang-toggle__btn is-active" data-lang-btn="fa">FA</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="en">EN</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="ar">AR</button>
+      </div>
+      <a href="assets/docs/AmirGeek-Resume.pdf" download class="btn btn--ghost btn--sm">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v13m0 0-4-4m4 4 4-4M4 20h16"/></svg>
+        <span>PDF</span>
+      </a>
+      <a href="index.html#contact" class="btn btn--primary btn--sm glow" data-i18n="nav.cta">شروع همکاری</a>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="منوی موبایل">
+  <div class="mobile-menu__glass">
+  <div class="mobile-menu__inner">
+    <div class="mobile-menu__top">
+      <a href="index.html" class="logo">
+        <span class="logo__mark" aria-hidden="true"><img src="assets/images/avatar-logo.webp" alt="" width="32" height="32"></span>
+        <span class="logo__text">Amir<span class="logo__accent">Geek</span></span>
+      </a>
+      <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="بستن منو">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="index.html#home"><span class="mono">01</span> <span data-i18n="nav.home">خانه</span></a></li>
+      <li><a href="index.html#expertise"><span class="mono">02</span> <span data-i18n="nav.expertise">تخصص‌ها</span></a></li>
+      <li><a href="index.html#projects"><span class="mono">03</span> <span data-i18n="nav.projects">پروژه‌ها</span></a></li>
+      <li><a href="index.html#contact"><span class="mono">04</span> <span data-i18n="nav.contact">تماس</span></a></li>
+      <li><a href="donation.html"><span class="mono">05</span> <span data-i18n="nav.donate">حمایت از من</span></a></li>
+    </ul>
+    <div class="mobile-menu__lang" role="group" aria-label="انتخاب زبان">
+      <button type="button" class="is-active" data-lang-btn="fa">FA</button>
+      <button type="button" data-lang-btn="en">EN</button>
+      <button type="button" data-lang-btn="ar">AR</button>
+    </div>
+    <a href="assets/docs/AmirGeek-Resume.pdf" download class="btn btn--ghost">دانلود PDF</a>
+    <a href="index.html#contact" class="btn btn--primary glow" data-i18n="nav.cta">شروع همکاری</a>
+  </div>
+  </div>
+</div>
+
+
+<main id="main" class="resume-page">
+
+  <!-- ============ COVER ============ -->
+  <section class="resume-cover">
+    <div class="container">
+      <div class="resume-cover__inner reveal">
+        <div class="resume-cover__avatar">
+          <img src="assets/images/avatar-logo.webp" alt="امیرمحمد محمدی" width="120" height="120">
+        </div>
+        <span class="eyebrow mono">AMIRGEEK</span>
+        <h1 data-i18n="resume.cover.name">امیرمحمد محمدی</h1>
+        <p class="resume-cover__roles" data-i18n="resume.cover.roles">مهندس نرم‌افزار · توسعه‌دهنده فول‌استک · مهندس هوش مصنوعی و اتوماسیون · ادمین لینوکس · متخصص شبکه و امنیت</p>
+        <blockquote class="resume-cover__quote" data-i18n="resume.cover.quote">«ساخت نرم‌افزار هوشمند، زیرساخت امن و تجربه‌های دیجیتال مقیاس‌پذیر.»</blockquote>
+        <div class="resume-cover__meta mono">
+          <span data-i18n="resume.cover.location">📍 Iran</span><span>·</span><span>1404 / 2026</span>
+        </div>
+        <a href="assets/docs/AmirGeek-Resume.pdf" download class="btn btn--ghost glow-border" style="margin-top:28px;">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v13m0 0-4-4m4 4 4-4M4 20h16"/></svg>
+          <span data-i18n="resume.cover.download">دانلود نسخه‌ی PDF (انگلیسی)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section class="section section--tight">
+    <div class="container container--narrow">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.summary.eyebrow">// معرفی</span>
+        <h2 class="section__title" data-i18n="resume.summary.title">خلاصه‌ی حرفه‌ای</h2>
+      </div>
+      <div class="resume-prose reveal">
+        <p data-i18n="resume.summary.p1">مهندس نرم‌افزاری هستم که در توسعه‌ی فول‌استک، هوش مصنوعی، اتوماسیون، زیرساخت لینوکس و امنیت شبکه تخصص دارم. حوزه‌ی کاری‌ام کل چرخه‌ی حیات نرم‌افزار را در بر می‌گیرد؛ از معماری سیستم و توسعه‌ی بک‌اند تا استقرار روی ابر، مدیریت زیرساخت و اتوماسیون هوشمند فرآیندها.</p>
+        <p data-i18n="resume.summary.p2">طی چند سال گذشته، پلتفرم‌های وب مقیاس‌پذیر، سیستم‌های اتوماسیون مبتنی‌بر هوش مصنوعی، اکوسیستم‌های ربات تلگرام، زیرساخت‌های امن لینوکسی و راه‌حل‌های نرم‌افزاری کسب‌وکارمحور طراحی و توسعه داده‌ام.</p>
+        <p data-i18n="resume.summary.p3">به‌جای تمرکز روی یک فناوری خاص، مهندسی نرم‌افزار را از منظر سیستمی می‌بینم؛ توسعه، زیرساخت، شبکه و اتوماسیون را کنار هم می‌گذارم تا محصولاتی دیجیتال، قابل‌اتکا، قابل‌نگهداری و آماده‌ی آینده بسازم.</p>
+        <p data-i18n="resume.summary.p4">به حل چالش‌های فنی پیچیده علاقه‌مندم و دانشم را همواره از طریق پروژه‌های واقعی و دوره‌های آموزشی معتبر بین‌المللی گسترش می‌دهم.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HIGHLIGHTS ============ -->
+  <section class="section section--tight resume-highlights-section">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.highlights.eyebrow">// نکات کلیدی</span>
+        <h2 class="section__title" data-i18n="resume.highlights.title">جمع‌بندی مسیر حرفه‌ای</h2>
+      </div>
+      <ul class="resume-highlights reveal">
+        <li data-i18n="resume.highlights.h1">بیش از ۵ سال تجربه‌ی برنامه‌نویسی</li>
+        <li data-i18n="resume.highlights.h2">توسعه‌ی فول‌استک نرم‌افزار</li>
+        <li data-i18n="resume.highlights.h3">مهندسی هوش مصنوعی و اتوماسیون</li>
+        <li data-i18n="resume.highlights.h4">مدیریت زیرساخت لینوکس</li>
+        <li data-i18n="resume.highlights.h5">مهندسی شبکه و امنیت</li>
+        <li data-i18n="resume.highlights.h6">توسعه‌ی ربات تلگرام</li>
+        <li data-i18n="resume.highlights.h7">استقرار زیرساخت ابری</li>
+        <li data-i18n="resume.highlights.h8">توسعه‌ی REST API</li>
+        <li data-i18n="resume.highlights.h9">پروژه‌های متن‌باز</li>
+        <li data-i18n="resume.highlights.h10">آماده برای همکاری ریموت</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CAREER TIMELINE CHAIN ============ -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.chain.eyebrow">// مسیر شغلی</span>
+        <h2 class="section__title" data-i18n="resume.chain.title">از ۱۳۹۹ تا امروز</h2>
+      </div>
+      <div class="resume-chain reveal mono">
+        <span data-i18n="resume.chain.c1">۱۳۹۹ / شروع برنامه‌نویسی</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span data-i18n="resume.chain.c2">توسعه‌ی فرانت‌اند</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span data-i18n="resume.chain.c3">توسعه‌ی بک‌اند</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span data-i18n="resume.chain.c4">ادمین لینوکس</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span data-i18n="resume.chain.c5">شبکه</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span data-i18n="resume.chain.c6">زیرساخت ابری</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span data-i18n="resume.chain.c7">هوش مصنوعی</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span data-i18n="resume.chain.c8">سیستم‌های اتوماسیون</span>
+        <span class="resume-chain__arrow" data-i18n="resume.chain.arrow">←</span>
+        <span class="pill--accent" data-i18n="resume.chain.c9">مهندسی نرم‌افزار</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECHNICAL EXPERTISE ============ -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.skills.eyebrow">// دانش فنی</span>
+        <h2 class="section__title" data-i18n="resume.skills.title">تخصص فنی</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.lang">زبان‌های برنامه‌نویسی</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Python</span><span class="pill">JavaScript</span><span class="pill">Go</span>
+            <span class="pill">PHP</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">SQL</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.backend">توسعه‌ی بک‌اند</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">FastAPI</span><span class="pill">Flask</span><span class="pill">REST APIs</span>
+            <span class="pill">Authentication Systems</span><span class="pill">Database Design</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.frontend">توسعه‌ی فرانت‌اند</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Responsive UI</span><span class="pill">Modern CSS</span><span class="pill">JavaScript</span>
+            <span class="pill">Bootstrap</span><span class="pill">Performance Optimization</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.ai">هوش مصنوعی</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Prompt Engineering</span><span class="pill">AI Integration</span><span class="pill">Automation</span>
+            <span class="pill">Workflow Design</span><span class="pill">LLM Applications</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.devops">دواپس و زیرساخت</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Linux</span><span class="pill">Ubuntu Server</span><span class="pill">Docker</span>
+            <span class="pill">Docker Compose</span><span class="pill">Nginx</span><span class="pill">SSH</span>
+            <span class="pill">Git / GitHub</span><span class="pill">Cloud Deployment</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.network">شبکه</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Network Infrastructure</span><span class="pill">VPN</span><span class="pill">DNS</span>
+            <span class="pill">Reverse Proxy</span><span class="pill">Firewall</span><span class="pill">Server Hardening</span><span class="pill">Cloudflare</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.db">پایگاه‌داده</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Redis</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="resume.skills.cat.human">زبان‌های انسانی</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent" data-i18n="resume.skills.lang.fa">فارسی — زبان مادری</span><span class="pill" data-i18n="resume.skills.lang.en">انگلیسی — B2</span><span class="pill" data-i18n="resume.skills.lang.ar">عربی — متوسط</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROFESSIONAL EXPERIENCE ============ -->
+  <section class="section section--tight">
+    <div class="container container--narrow">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.exp.eyebrow">// سابقه‌ی کاری</span>
+        <h2 class="section__title" data-i18n="resume.exp.title">تجربه‌ی حرفه‌ای</h2>
+      </div>
+
+      <div class="resume-exp reveal">
+        <div class="resume-exp__item">
+          <div class="resume-exp__head">
+            <h3 data-i18n="resume.exp.e1.role">توسعه‌دهنده فول‌استک</h3>
+            <span class="mono" data-i18n="resume.exp.e1.date">۱۴۰۳ — اکنون</span>
+          </div>
+          <p class="resume-exp__org" data-i18n="resume.exp.e1.org">زیبا طرح فراز · بندرعباس</p>
+          <p data-i18n="resume.exp.e1.desc">طراحی و توسعه‌ی پلتفرم‌های کسب‌وکاری مقیاس‌پذیر، وب‌اپلیکیشن‌های اختصاصی، پنل‌های مدیریتی و وب‌سایت‌های مدرن؛ با تمرکز بر کارایی، امنیت، قابلیت نگهداری و تجربه‌ی کاربری.</p>
+        </div>
+
+        <div class="resume-exp__item">
+          <div class="resume-exp__head">
+            <h3 data-i18n="resume.exp.e2.role">متخصص شبکه و امنیت</h3>
+            <span class="mono" data-i18n="resume.exp.e2.date">۱۴۰۲</span>
+          </div>
+          <p class="resume-exp__org" data-i18n="resume.exp.e2.org">نیرو موتور · تهران</p>
+          <p data-i18n="resume.exp.e2.desc">مسئول مدیریت سرورهای لینوکسی، زیرساخت شبکه، پیاده‌سازی VPN، سخت‌سازی امنیتی و نگهداری شبکه‌ی سازمانی.</p>
+        </div>
+
+        <div class="resume-exp__item">
+          <div class="resume-exp__head">
+            <h3 data-i18n="resume.exp.e3.role">توسعه‌دهنده و طراح نرم‌افزار</h3>
+            <span class="mono" data-i18n="resume.exp.project">همکاری پروژه‌ای</span>
+          </div>
+          <p class="resume-exp__org" data-i18n="resume.exp.e3.org">موسسه نوبند سبز · بندرعباس</p>
+          <p data-i18n="resume.exp.e3.desc">طراحی و توسعه‌ی وب‌سایت‌ها، سیستم‌های مدیریت داخلی و راه‌حل‌های دیجیتال متناسب با نیازهای سازمانی.</p>
+        </div>
+
+        <div class="resume-exp__item">
+          <div class="resume-exp__head">
+            <h3 data-i18n="resume.exp.e4.role">توسعه‌دهنده‌ی پلتفرم</h3>
+            <span class="mono" data-i18n="resume.exp.project">همکاری پروژه‌ای</span>
+          </div>
+          <p class="resume-exp__org" data-i18n="companies.amoozical.name">استارتاپ آموزیکال</p>
+          <p data-i18n="resume.exp.e4.desc">مشارکت در معماری و پیاده‌سازی پلتفرم استارتاپ، شامل فرانت‌اند، بک‌اند، API‌ها و طراحی پایگاه‌داده.</p>
+        </div>
+
+        <div class="resume-exp__item">
+          <div class="resume-exp__head">
+            <h3 data-i18n="resume.exp.e5.role">مهندس اتوماسیون</h3>
+            <span class="mono" data-i18n="resume.exp.project">همکاری پروژه‌ای</span>
+          </div>
+          <p class="resume-exp__org" data-i18n="resume.exp.e5.org">ICY Remix (تیم ایسی ریمیکس)</p>
+          <p data-i18n="resume.exp.e5.desc">طراحی سیستم‌های اتوماسیون، زیرساخت‌های ربات تلگرام و راه‌حل‌های workflow-automation برای افزایش کارایی عملیاتی.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED PROJECTS ============ -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.projects.eyebrow">// پروژه‌های منتخب</span>
+        <h2 class="section__title" data-i18n="resume.projects.title">دسته‌بندی پروژه‌های انجام‌شده</h2>
+      </div>
+      <div class="cases-grid">
+        <article class="case-card reveal">
+          <h3 data-i18n="resume.projects.p1.title">پلتفرم‌های وب سازمانی</h3>
+          <p style="color:var(--ink-muted);font-size:.9rem;font-weight:300;line-height:1.8;" data-i18n="resume.projects.p1.desc">توسعه‌ی وب‌سایت‌های شرکتی و سیستم‌های مدیریتی مقیاس‌پذیر با تمرکز بر سئو، کارایی و قابلیت نگهداری.</p>
+        </article>
+        <article class="case-card reveal">
+          <h3 data-i18n="resume.projects.p2.title">سیستم‌های اتوماسیون هوش مصنوعی</h3>
+          <p style="color:var(--ink-muted);font-size:.9rem;font-weight:300;line-height:1.8;" data-i18n="resume.projects.p2.desc">ساخت workflowهای اتوماسیون هوشمند مبتنی‌بر فناوری‌های نوین AI برای کاهش عملیات تکراری دستی.</p>
+        </article>
+        <article class="case-card reveal">
+          <h3 data-i18n="resume.projects.p3.title">اکوسیستم ربات تلگرام</h3>
+          <p style="color:var(--ink-muted);font-size:.9rem;font-weight:300;line-height:1.8;" data-i18n="resume.projects.p3.desc">ساخت ربات‌های تلگرامی آماده‌ی تولید با مدیریت کاربر، ادغام API، سیستم پرداخت و پنل مدیریتی.</p>
+        </article>
+        <article class="case-card reveal">
+          <h3 data-i18n="resume.projects.p4.title">زیرساخت لینوکس</h3>
+          <p style="color:var(--ink-muted);font-size:.9rem;font-weight:300;line-height:1.8;" data-i18n="resume.projects.p4.desc">استقرار و نگهداری سرورهای لینوکسی، محیط‌های Docker، ریورس‌پروکسی و سرویس‌های مبتنی‌بر ابر.</p>
+        </article>
+        <article class="case-card reveal">
+          <h3 data-i18n="resume.projects.p5.title">راه‌حل‌های امنیت شبکه</h3>
+          <p style="color:var(--ink-muted);font-size:.9rem;font-weight:300;line-height:1.8;" data-i18n="resume.projects.p5.desc">طراحی و پیاده‌سازی راه‌حل‌های شبکه‌ی امن، زیرساخت VPN، مدیریت DNS و مانیتورینگ زیرساخت.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.certs.eyebrow">// گواهی‌نامه‌ها</span>
+        <h2 class="section__title" data-i18n="resume.certs.title">دوره‌ها و گواهی‌نامه‌ها</h2>
+      </div>
+      <div class="companies-grid">
+        <div class="company-card reveal">
+          <h3>Harvard University</h3>
+          <p>CS50x — Introduction to Computer Science</p>
+        </div>
+        <div class="company-card reveal">
+          <h3>Google</h3>
+          <p>Artificial Intelligence Training</p>
+        </div>
+        <div class="company-card reveal">
+          <h3>Coursera</h3>
+          <p>Python Programming</p>
+        </div>
+        <div class="company-card reveal">
+          <h3>edX</h3>
+          <p>JavaScript Programming</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPEN SOURCE ============ -->
+  <section class="section section--lab section--tight">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.opensource.eyebrow">// متن‌باز</span>
+        <h2 class="section__title" data-i18n="resume.opensource.title">پروژه‌های متن‌باز و گیت‌هاب</h2>
+      </div>
+      <div class="lab-cta reveal" style="flex-wrap:wrap;">
+        <a href="https://github.com/AmirGeekTech" target="_blank" rel="noopener" class="btn btn--ghost glow-border">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.2.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span class="mono">github.com/AmirGeekTech</span>
+        </a>
+        <a href="https://github.com/Amirinventor2010" target="_blank" rel="noopener" class="btn btn--ghost glow-border">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.2.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span class="mono">github.com/Amirinventor2010</span>
+        </a>
+        <a href="https://github.com/FNET00bot" target="_blank" rel="noopener" class="btn btn--ghost glow-border">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.2.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span class="mono">github.com/FNET00bot</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT BLOCK ============ -->
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="resume.contact.eyebrow">// تماس</span>
+        <h2 class="section__title" data-i18n="resume.contact.title">اطلاعات تماس</h2>
+      </div>
+      <div class="companies-grid reveal" style="grid-template-columns: repeat(3, 1fr);">
+        <a class="company-card" href="mailto:amirgeektech@gmail.com" style="display:block;">
+          <h3 data-i18n="contact.email">ایمیل</h3>
+          <p class="mono">amirgeektech@gmail.com</p>
+        </a>
+        <a class="company-card" href="https://t.me/Amirdfx" target="_blank" rel="noopener" style="display:block;">
+          <h3 data-i18n="contact.telegram">تلگرام</h3>
+          <p class="mono">@Amirdfx</p>
+        </a>
+        <a class="company-card" href="https://wa.me/967820403122" target="_blank" rel="noopener" style="display:block;">
+          <h3 data-i18n="contact.whatsapp">واتساپ</h3>
+          <p class="mono">+967 820 403 122</p>
+        </a>
+        <a class="company-card" href="https://instagram.com/amirgeektech" target="_blank" rel="noopener" style="display:block;">
+          <h3 data-i18n="resume.contact.instagram">اینستاگرام</h3>
+          <p class="mono">@amirgeektech</p>
+        </a>
+        <a class="company-card" href="https://youtube.com/@amirgeektech" target="_blank" rel="noopener" style="display:block;">
+          <h3 data-i18n="resume.contact.youtube">یوتیوب</h3>
+          <p class="mono">@amirgeektech</p>
+        </a>
+        <div class="company-card">
+          <h3 data-i18n="resume.contact.location">موقعیت</h3>
+          <p>Iran</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final-cta reveal">
+    <div class="container">
+      <div class="final-cta__box">
+        <div class="final-cta__glow" aria-hidden="true"></div>
+        <h2 data-i18n="resume.finalcta.title">آماده‌اید همکاری را شروع کنیم؟</h2>
+        <p data-i18n="resume.finalcta.subtitle">از طریق فرم پروژه یا کانال‌های ارتباطی مستقیم در تماس باشید.</p>
+        <a href="index.html#contact" class="btn btn--primary btn--lg glow" data-i18n="resume.finalcta.button">رفتن به فرم درخواست پروژه ←</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__bottom" style="border-top:none;">
+    <p class="mono" id="resumeCopyright">© {year} AmirGeek — امیرمحمد محمدی. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

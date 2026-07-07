@@ -1,0 +1,109 @@
+/* ==========================================================================
+   AMIRGEEK — Print / PDF export (A4)
+   Goal: a clean, paginated physical résumé. Interactive chrome is hidden,
+   background art is forced to render, and Bento cards never split mid-page.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  :root { --header-h: 0px; }
+
+  html, body {
+    background: #0a0a0a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Force exact colour rendering on every element */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ---- Hide interactive / decorative chrome ---- */
+  .header,
+  .skip-link,
+  .trace-line,
+  .scroll-cue,
+  .hamburger,
+  .mobile-menu,
+  .hero__actions,
+  .final-cta__box .btn,
+  .lang-toggle,
+  .nav,
+  .video-card__hint,
+  .video-card__media { -webkit-print-color-adjust: exact; }
+
+  .header,
+  .skip-link,
+  .trace-line,
+  .scroll-cue,
+  .hamburger,
+  .mobile-menu,
+  .videos-section,
+  .stack-mesh,
+  .testimonials__dots,
+  .footer__bottom { display: none !important; }
+
+  /* Keep videos out of print but keep the card title line clean */
+  .video-card { display: none !important; }
+  .videos-grid:has(.video-card:only-child) { display: none; }
+  #showreel { display: none !important; }
+
+  /* ---- Page geometry ---- */
+  .container { max-width: 100% !important; padding-inline: 14mm !important; }
+  .section { padding-block: 8mm !important; page-break-inside: avoid; break-inside: avoid; }
+  .section--tight { padding-block: 6mm !important; }
+  .hero { min-height: auto !important; padding-block: 10mm 6mm !important; page-break-after: avoid; }
+
+  /* Never split a Bento card across pages */
+  .service-card,
+  .case-card,
+  .lab-card,
+  .timeline__item,
+  .accordion__item,
+  .stat,
+  .footer__brand,
+  .footer__col { page-break-inside: avoid; break-inside: avoid; }
+
+  /* Keep each section's heading attached to its content */
+  .section__head { page-break-after: avoid; break-after: avoid; }
+
+  /* ---- Flatten motion / glow for ink economy ---- */
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .pill,
+  .video-card__media,
+  .tilt-card { animation: none !important; transform: none !important; }
+  .glow, .glow-border { box-shadow: none !important; }
+
+  /* Hero portrait: compact, framed, on the page (not full-bleed) */
+  .tilt-card {
+    width: 42mm !important;
+    aspect-ratio: 1 / 1 !important;
+    page-break-inside: avoid;
+  }
+  .tilt-card__chip,
+  .tilt-card__glow { display: none !important; }
+
+  /* Restore accordion panels as plain text in print */
+  .accordion__panel { grid-template-rows: 1fr !important; overflow: visible !important; }
+  .accordion__panel > p { overflow: visible !important; padding-bottom: 10px !important; }
+  .accordion__icon { display: none !important; }
+
+  /* Testimonials: show the active slide only, full width */
+  .testimonials { overflow: visible !important; }
+  .testi-card { flex: 0 0 100% !important; }
+
+  /* Stats: single tidy row */
+  .stats__grid { grid-template-columns: repeat(3, 1fr) !important; }
+
+  /* Footer sits at the very end without a forced break before it */
+  .footer { padding-top: 8mm !important; }
+
+  /* Avoid awkward orphans in headings */
+  h1, h2, h3, h4 { page-break-after: avoid; break-after: avoid; }
+}

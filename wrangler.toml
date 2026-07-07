@@ -1,0 +1,18 @@
+name = "amirgeek-website"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+
+# The whole static site (index.html, resume.html, donation.html, style.css,
+# script.js, assets/) is served straight from this directory via Cloudflare's
+# Assets binding — no build step needed. The Worker in worker/index.js wraps
+# it with pretty URLs, security headers, and cache rules; it doesn't need to
+# know anything about the site's internal structure.
+[assets]
+directory = "./"
+binding = "ASSETS"
+not_found_handling = "none" # the Worker itself handles 404s (see index.js)
+
+# Custom domain / route example (uncomment and edit once your zone is ready):
+# [[routes]]
+# pattern = "amirgeektech.com/*"
+# zone_name = "amirgeektech.com"

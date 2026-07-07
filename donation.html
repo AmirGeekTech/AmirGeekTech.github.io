@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حمایت از توسعه‌دهنده | امیرگیک</title>
+<meta name="description" content="اگر این پروژه برایتان مفید بوده، می‌توانید از توسعه‌ی آن حمایت کنید.">
+<link rel="icon" href="assets/images/avatar-logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="donation.css">
+</head>
+<body class="donation-body">
+
+<a href="#main" class="skip-link">رفتن به محتوای اصلی</a>
+
+<div class="trace-line" aria-hidden="true">
+  <svg class="trace-line__svg" viewBox="0 0 2 1000" preserveAspectRatio="none">
+    <path class="trace-line__path" d="M1,0 L1,1000" />
+  </svg>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="siteHeader">
+  <div class="header__inner container">
+    <a href="index.html" class="logo" aria-label="AmirGeek — بازگشت به خانه">
+      <span class="logo__mark" aria-hidden="true">
+        <img src="assets/images/avatar-logo.webp" alt="" width="36" height="36">
+      </span>
+      <span class="logo__text">Amir<span class="logo__accent">Geek</span></span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="ناوبری اصلی">
+      <ul class="nav__list">
+        <li><a href="index.html#home" class="nav__link" data-i18n="nav.home">خانه</a></li>
+        <li><a href="index.html#expertise" class="nav__link" data-i18n="nav.expertise">تخصص‌ها</a></li>
+        <li><a href="index.html#projects" class="nav__link" data-i18n="nav.projects">پروژه‌ها</a></li>
+        <li><a href="index.html#contact" class="nav__link" data-i18n="nav.contact">تماس</a></li>
+        <li><a href="donation.html" class="nav__link is-active" data-i18n="nav.donate">حمایت</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <div class="lang-toggle" role="group" aria-label="انتخاب زبان">
+        <button type="button" class="lang-toggle__btn is-active" data-lang-btn="fa">FA</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="en">EN</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="ar">AR</button>
+      </div>
+      <a href="index.html#contact" class="btn btn--primary btn--sm glow" data-i18n="nav.cta">شروع همکاری</a>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="منوی موبایل">
+  <div class="mobile-menu__glass">
+  <div class="mobile-menu__inner">
+    <div class="mobile-menu__top">
+      <a href="index.html" class="logo">
+        <span class="logo__mark" aria-hidden="true"><img src="assets/images/avatar-logo.webp" alt="" width="32" height="32"></span>
+        <span class="logo__text">Amir<span class="logo__accent">Geek</span></span>
+      </a>
+      <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="بستن منو">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="index.html#home"><span class="mono">01</span> <span data-i18n="nav.home">خانه</span></a></li>
+      <li><a href="index.html#expertise"><span class="mono">02</span> <span data-i18n="nav.expertise">تخصص‌ها</span></a></li>
+      <li><a href="index.html#projects"><span class="mono">03</span> <span data-i18n="nav.projects">پروژه‌ها</span></a></li>
+      <li><a href="index.html#contact"><span class="mono">04</span> <span data-i18n="nav.contact">تماس</span></a></li>
+      <li><a href="donation.html"><span class="mono">05</span> <span data-i18n="nav.donate">حمایت از من</span></a></li>
+    </ul>
+    <div class="mobile-menu__lang" role="group" aria-label="انتخاب زبان">
+      <button type="button" class="is-active" data-lang-btn="fa">FA</button>
+      <button type="button" data-lang-btn="en">EN</button>
+      <button type="button" data-lang-btn="ar">AR</button>
+    </div>
+    <a href="index.html#contact" class="btn btn--primary glow" data-i18n="nav.cta">شروع همکاری</a>
+  </div>
+  </div>
+</div>
+
+<main id="main" class="donation-page">
+
+  <!-- ============ HERO ============ -->
+  <section class="donation-hero">
+    <div class="donation-hero__glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="donation-hero__inner reveal">
+        <span class="donation-bolt" aria-hidden="true">⚡</span>
+        <span class="eyebrow mono">SUPPORT · DONATE</span>
+        <h1 data-i18n="donation.hero.title">حمایت از توسعه‌دهنده</h1>
+        <p class="donation-hero__text" data-i18n="donation.hero.text">
+          اگر از خدمات، پروژه‌ها، ابزارها، آموزش‌ها یا محتوایی که تولید کرده‌ام استفاده کرده‌اید و مایل هستید از فعالیت من حمایت کنید، می‌توانید از طریق کیف‌پول‌های زیر مبلغ دلخواه خود را ارسال کنید.
+        </p>
+        <p class="donation-hero__note"><span data-i18n="donation.hero.note">هر میزان حمایت برای من ارزشمند است</span> <span aria-hidden="true">❤️</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WALLETS ============ -->
+  <section class="donation-wallets">
+    <div class="container">
+      <div class="wallet-grid">
+
+        <article class="wallet-card reveal" style="--coin-accent:#26A17B;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">₮</span>
+            <div>
+              <h3>Tether</h3>
+              <span class="wallet-card__network mono">USDT · TRC-20</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="TQZQMzE2i7xi53diLShTTgq6cyt3XpSDbU">TQZQMzE2i7xi53diLShTTgq6cyt3XpSDbU</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="wallet-card reveal" style="--coin-accent:#F0B90B;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">₮</span>
+            <div>
+              <h3>Tether</h3>
+              <span class="wallet-card__network mono">USDT · BEP-20 (BSC)</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="0x2fc2e93E5dc8c5f2DFf90A1732cDeEb3FeC6255D">0x2fc2e93E5dc8c5f2DFf90A1732cDeEb3FeC6255D</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="wallet-card reveal" style="--coin-accent:#F7931A;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">₿</span>
+            <div>
+              <h3>Bitcoin</h3>
+              <span class="wallet-card__network mono">BTC · Native SegWit</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="bc1q9e0vgnl63t4nwrt5s6n5k0w84z9gmfcxgzvzzz">bc1q9e0vgnl63t4nwrt5s6n5k0w84z9gmfcxgzvzzz</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="wallet-card reveal" style="--coin-accent:#EF0027;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">Ⱦ</span>
+            <div>
+              <h3>TRON</h3>
+              <span class="wallet-card__network mono">TRX · TRC-20</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="TQZQMzE2i7xi53diLShTTgq6cyt3XpSDbU">TQZQMzE2i7xi53diLShTTgq6cyt3XpSDbU</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="wallet-card reveal" style="--coin-accent:#0088CC;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">◆</span>
+            <div>
+              <h3>Toncoin</h3>
+              <span class="wallet-card__network mono">TON · Mainnet</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="UQDfnYQUiK1GusLERLWPk5G75X5nudRerkZ1WQOmqYJNlV8R">UQDfnYQUiK1GusLERLWPk5G75X5nudRerkZ1WQOmqYJNlV8R</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="wallet-card reveal" style="--coin-accent:#9945FF;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">◎</span>
+            <div>
+              <h3>Solana</h3>
+              <span class="wallet-card__network mono">SOL · Mainnet</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="86nrNAySJwcW4M4NVNq4CsKZPQNMuahhDdtWcaz6aG71">86nrNAySJwcW4M4NVNq4CsKZPQNMuahhDdtWcaz6aG71</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="wallet-card reveal" style="--coin-accent:#C2A633;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">Ð</span>
+            <div>
+              <h3>Dogecoin</h3>
+              <span class="wallet-card__network mono">DOGE · Mainnet</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="D6BN71WYpd6AJjwuk7LiQanF9TebLnqT1m">D6BN71WYpd6AJjwuk7LiQanF9TebLnqT1m</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="wallet-card reveal" style="--coin-accent:#328332;">
+          <div class="wallet-card__head">
+            <span class="wallet-card__icon">Ξ</span>
+            <div>
+              <h3>Ethereum Classic</h3>
+              <span class="wallet-card__network mono">ETC · Mainnet</span>
+            </div>
+          </div>
+          <label class="wallet-card__label" data-i18n="donation.wallet.label">آدرس کیف‌پول</label>
+          <div class="wallet-card__row">
+            <code class="wallet-card__address mono" data-address="0x2fc2e93E5dc8c5f2DFf90A1732cDeEb3FeC6255D">0x2fc2e93E5dc8c5f2DFf90A1732cDeEb3FeC6255D</code>
+            <button type="button" class="wallet-card__copy" aria-label="کپی آدرس" data-i18n-aria="donation.wallet.copy">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="donation-footnote reveal" data-i18n="donation.footnote">هر تراکنش با ❤️ قدردانی می‌شود · از اینکه از فعالیت من حمایت می‌کنید صمیمانه سپاسگزارم</p>
+    </div>
+  </section>
+
+  <!-- ============ BACK CTA ============ -->
+  <section class="final-cta reveal">
+    <div class="container">
+      <div class="final-cta__box">
+        <div class="final-cta__glow" aria-hidden="true"></div>
+        <h2 data-i18n="donation.cta.title">ممنون که وقت گذاشتید 🙏</h2>
+        <p data-i18n="donation.cta.subtitle">اگه سوالی درباره پروژه‌ها یا همکاری دارید، خوشحال می‌شم صحبت کنیم.</p>
+        <a href="index.html#contact" class="btn btn--primary btn--lg glow" data-i18n="donation.cta.button">تماس با من ←</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__bottom" style="border-top:none;">
+    <p class="mono" id="resumeCopyright">© {year} AmirGeek — امیرمحمد محمدی. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<!-- Copy-to-clipboard toast -->
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite">
+  <svg width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+  <span id="copyToastText">آدرس کپی شد</span>
+</div>
+
+<script src="script.js"></script>
+<script src="donation.js"></script>
+</body>
+</html>

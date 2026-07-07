@@ -1,0 +1,81 @@
+name: 🐞 Bug Report
+description: Something on the site is broken or behaving unexpectedly
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill in as much as you can — screenshots and screen size matter a lot for layout/responsive issues.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: e.g. "The mobile menu opens but the links aren't clickable."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page / URL
+      placeholder: "e.g. index.html, resume.html, donation.html, or a live URL"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device type
+      options:
+        - Desktop
+        - Tablet
+        - Mobile
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & OS
+      placeholder: "e.g. Safari 18 on iOS 18, Chrome 126 on Windows 11"
+    validations:
+      required: true
+
+  - type: input
+    id: viewport
+    attributes:
+      label: Screen size (if known)
+      placeholder: "e.g. 390x844, or just 'iPhone 13'"
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or screen recording
+      description: Drag and drop an image/video here if you have one — extremely helpful for visual/layout bugs.
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?

@@ -1,0 +1,152 @@
+/* ==========================================================================
+   DONATION PAGE — premium glass + cyber accents, per-coin glow colors
+   ========================================================================== */
+
+.donation-body { background: var(--bg-void); }
+
+/* ---- Hero ---- */
+.donation-hero { position: relative; padding: 110px 0 70px; overflow: hidden; text-align: center; }
+.donation-hero__glow {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(55% 45% at 50% 0%, rgba(var(--accent-rgb), 0.18), transparent 65%),
+    radial-gradient(40% 35% at 85% 60%, rgba(120, 80, 255, 0.10), transparent 60%),
+    radial-gradient(40% 35% at 10% 70%, rgba(0, 200, 255, 0.08), transparent 60%);
+}
+.donation-hero__inner { max-width: 640px; margin-inline: auto; }
+.donation-bolt {
+  display: inline-block;
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.8));
+  animation: bolt-pulse 2.6s ease-in-out infinite;
+}
+@keyframes bolt-pulse { 0%, 100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.12) rotate(4deg); } }
+.donation-hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  margin: 6px 0 22px;
+  background: linear-gradient(135deg, var(--ink-primary), var(--accent-bright) 120%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.donation-hero__text { color: var(--ink-secondary); font-size: 1.08rem; font-weight: 300; line-height: 1.9; }
+.donation-hero__note { margin-top: 18px; color: var(--accent-bright); font-weight: 600; }
+
+/* ---- Wallet grid ---- */
+.donation-wallets { padding-bottom: 90px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+.wallet-card {
+  --coin-accent: #e8672a;
+  position: relative;
+  padding: 26px 24px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(165deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  overflow: hidden;
+  transition: transform var(--dur-med) var(--ease), border-color var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease);
+}
+.wallet-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -40% auto auto;
+  width: 60%; height: 60%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--coin-accent) 35%, transparent), transparent 70%);
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity var(--dur-med) var(--ease);
+}
+.wallet-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--coin-accent) 55%, var(--border-hairline-strong));
+  box-shadow: 0 26px 60px -22px color-mix(in srgb, var(--coin-accent) 45%, transparent);
+}
+.wallet-card:hover::before { opacity: 0.85; }
+
+.wallet-card__head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; position: relative; }
+.wallet-card__icon {
+  width: 46px; height: 46px; flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--coin-accent);
+  background: color-mix(in srgb, var(--coin-accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--coin-accent) 45%, transparent);
+  box-shadow: 0 0 20px -4px color-mix(in srgb, var(--coin-accent) 60%, transparent);
+}
+.wallet-card__head h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
+.wallet-card__network { font-size: 0.72rem; color: var(--ink-muted); }
+
+.wallet-card__label {
+  display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-faint); margin-bottom: 8px; position: relative;
+}
+.wallet-card__row {
+  position: relative;
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--border-hairline);
+}
+.wallet-card__address {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  overflow-x: auto;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: left;
+  scrollbar-width: none;
+}
+.wallet-card__address::-webkit-scrollbar { display: none; }
+.wallet-card__copy {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-hairline-strong);
+  background: rgba(255,255,255,0.03);
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.wallet-card__copy:hover { color: var(--coin-accent); border-color: var(--coin-accent); transform: scale(1.06); }
+.wallet-card__copy.is-copied { color: #3ddc7a; border-color: #3ddc7a; background: rgba(61,220,122,0.1); }
+
+.donation-footnote { text-align: center; margin-top: 44px; color: var(--ink-faint); font-size: 0.88rem; }
+
+/* ---- Copy toast (fixed, bottom center) ---- */
+.copy-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(15, 15, 14, 0.92);
+  border: 1px solid rgba(61, 220, 122, 0.4);
+  color: #3ddc7a;
+  font-size: 0.88rem;
+  font-weight: 500;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px -12px rgba(0,0,0,0.6);
+  z-index: 500;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), visibility var(--dur-fast);
+}
+.copy-toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+@media (max-width: 1080px) {
+  .wallet-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .wallet-grid { grid-template-columns: 1fr; }
+  .donation-hero { padding: 90px 0 50px; }
+}

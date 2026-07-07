@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امیرگیک | امیرمحمد محمدی — مهندس راه‌حل‌های پیچیده</title>
+<meta name="description" content="امیرمحمد محمدی (امیرگیک)؛ توسعه‌دهنده فول‌استک، مهندس هوش مصنوعی و اتوماسیون، متخصص شبکه و امنیت، و ادمین لینوکس. پروژه‌های غیرممکن را ساده می‌کند.">
+<meta property="og:title" content="AmirGeek — Amir Mohammad Mohammadi">
+<meta property="og:description" content="Full-Stack Developer · AI & Automation Engineer · Network/Security Specialist · Linux Administrator">
+<meta property="og:image" content="assets/images/banner.webp">
+<link rel="icon" href="assets/images/avatar-logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Skip link for keyboard users -->
+<a href="#main" class="skip-link" data-i18n="a11y.skip">رفتن به محتوای اصلی</a>
+
+<!-- ============ TRACE LINE (signature element) ============
+   A traceroute-style path threading down the page edge — a network
+   engineer's motif, echoed subtly rather than shouted. -->
+<div class="trace-line" aria-hidden="true">
+  <svg class="trace-line__svg" viewBox="0 0 2 1000" preserveAspectRatio="none">
+    <path class="trace-line__path" d="M1,0 L1,1000" />
+  </svg>
+</div>
+
+<!-- Custom cursor (desktop / fine-pointer only, added via JS) -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="siteHeader">
+  <div class="header__inner container">
+
+    <a href="#home" class="logo" aria-label="AmirGeek — بازگشت به خانه">
+      <span class="logo__mark" aria-hidden="true">
+        <img src="assets/images/avatar-logo.webp" alt="" width="36" height="36">
+      </span>
+      <span class="logo__text">Amir<span class="logo__accent">Geek</span></span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="ناوبری اصلی">
+      <ul class="nav__list">
+        <li><a href="#home" class="nav__link" data-i18n="nav.home">خانه</a></li>
+        <li><a href="#expertise" class="nav__link" data-i18n="nav.expertise">تخصص‌ها</a></li>
+        <li><a href="#projects" class="nav__link" data-i18n="nav.projects">پروژه‌ها</a></li>
+        <li><a href="#lab" class="nav__link" data-i18n="nav.lab">آزمایشگاه</a></li>
+        <li><a href="#journey" class="nav__link" data-i18n="nav.journey">مسیر</a></li>
+        <li><a href="#contact" class="nav__link" data-i18n="nav.contact">تماس</a></li>
+        <li><a href="donation.html" class="nav__link" data-i18n="nav.donate">حمایت</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <div class="lang-toggle" role="group" aria-label="انتخاب زبان">
+        <button type="button" class="lang-toggle__btn is-active" data-lang-btn="fa">FA</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="en">EN</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="ar">AR</button>
+      </div>
+      <a href="#contact" class="btn btn--primary btn--sm glow" data-i18n="nav.cta">شروع همکاری</a>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile side-drawer menu (sibling of header, not a descendant — a
+     backdrop-filter on an ancestor would otherwise trap fixed positioning) -->
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="منوی موبایل">
+  <div class="mobile-menu__glass">
+  <div class="mobile-menu__inner">
+    <div class="mobile-menu__top">
+      <a href="#home" class="logo">
+        <span class="logo__mark" aria-hidden="true"><img src="assets/images/avatar-logo.webp" alt="" width="32" height="32"></span>
+        <span class="logo__text">Amir<span class="logo__accent">Geek</span></span>
+      </a>
+      <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="بستن منو">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="#home"><span class="mono">01</span> <span data-i18n="nav.home">خانه</span></a></li>
+      <li><a href="#expertise"><span class="mono">02</span> <span data-i18n="nav.expertise">تخصص‌ها</span></a></li>
+      <li><a href="#projects"><span class="mono">03</span> <span data-i18n="nav.projects">پروژه‌ها</span></a></li>
+      <li><a href="#lab"><span class="mono">04</span> <span data-i18n="nav.lab">آزمایشگاه</span></a></li>
+      <li><a href="#journey"><span class="mono">05</span> <span data-i18n="nav.journey">مسیر</span></a></li>
+      <li><a href="#contact"><span class="mono">06</span> <span data-i18n="nav.contact">تماس</span></a></li>
+      <li><a href="donation.html"><span class="mono">07</span> <span>حمایت از من</span></a></li>
+    </ul>
+    <div class="mobile-menu__lang" role="group" aria-label="انتخاب زبان">
+      <button type="button" class="is-active" data-lang-btn="fa">FA</button>
+      <button type="button" data-lang-btn="en">EN</button>
+      <button type="button" data-lang-btn="ar">AR</button>
+    </div>
+    <a href="#contact" class="btn btn--primary glow" data-i18n="nav.cta">شروع همکاری</a>
+  </div>
+  </div>
+</div>
+
+
+<main id="main">
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__grid">
+
+      <div class="hero__content reveal">
+        <span class="badge">
+          <span class="badge__dot"></span>
+          <span data-i18n="hero.badge">توسعه، امنیت، اتوماسیون</span>
+        </span>
+
+        <h1 class="hero__title">
+          <span data-i18n="hero.title.l1">من امیرگیک هستم؛</span><br>
+          <span class="hero__title--accent" data-i18n="hero.title.l2">مهندس راه‌حل‌های پیچیده.</span>
+        </h1>
+
+        <p class="hero__subtext" data-i18n="hero.subtext">
+          از معماری بک‌اند و هوش مصنوعی تا امنیت شبکه. پروژه‌های غیرممکن را ساده می‌کنم.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary btn--lg glow" data-i18n="hero.cta.primary">ثبت درخواست پروژه</a>
+          <a href="resume.html" class="btn btn--ghost btn--lg" data-i18n="hero.cta.secondary">رزومه من</a>
+        </div>
+
+        <div class="hero__handle">
+          <span class="mono">@amirgeektech</span>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="tilt-card" id="tiltCard">
+          <div class="tilt-card__glow" aria-hidden="true"></div>
+          <img src="assets/images/portrait-hero.webp" alt="امیرمحمد محمدی (امیرگیک)" class="tilt-card__img" width="900" height="900">
+          <div class="tilt-card__chip tilt-card__chip--top mono">
+            <span class="chip-dot"></span> ONLINE
+          </div>
+          <div class="tilt-card__chip tilt-card__chip--bottom mono">
+            root@amirgeek:~$ <span class="type-cursor">_</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <a href="#expertise" class="scroll-cue" aria-label="پیمایش به پایین">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ 2. STATS / TRUST BAR ============ -->
+  <section class="stats reveal" aria-label="آمار">
+    <div class="container stats__grid">
+      <div class="stat">
+        <span class="stat__value mono" data-count="1399" data-anchor-date="true" data-suffix="">۰</span>
+        <span class="stat__label" data-i18n="stats.since">شروع فعالیت</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value mono" data-count="15" data-prefix="+">۰</span>
+        <span class="stat__label" data-i18n="stats.tech">تکنولوژی مسلط</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value mono" data-count="100" data-suffix="%">۰</span>
+        <span class="stat__label" data-i18n="stats.quality">امنیت و کیفیت</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SERVICES ============ -->
+  <section class="section" id="expertise">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="services.eyebrow">// خدمات</span>
+        <h2 class="section__title" data-i18n="services.title">تخصص‌هایی که به کسب‌وکار شما شکل می‌دهند</h2>
+        <p class="section__subtitle" data-i18n="services.subtitle">هر پروژه از صفر تا استقرار نهایی، با استانداردهای مهندسی درجه‌یک.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-card__icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 3 2 12l6 9M16 3l6 9-6 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 data-i18n="services.web.title">توسعه وب و اپلیکیشن</h3>
+          <p data-i18n="services.web.desc">طراحی و پیاده‌سازی وب‌اپلیکیشن‌های سریع، مقیاس‌پذیر و آماده‌ی تولید؛ از فرانت‌اند تا بک‌اند و دیتابیس.</p>
+          <div class="service-card__foot">
+            <span class="tag mono" data-i18n="services.web.price">از ۲۰ میلیون تومان</span>
+            <a href="#contact" class="link-arrow" data-i18n="services.cta.inquiry">استعلام قیمت</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-card__icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 16l6-7 5 5 7-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="5" r="2" fill="currentColor"/></svg>
+          </div>
+          <h3 data-i18n="services.uiux.title">طراحی رابط کاربری (UI/UX)</h3>
+          <p data-i18n="services.uiux.desc">طراحی رابط‌های کاربری مدرن و جذاب برای وب و موبایل، با تمرکز بر تجربه‌ی کاربری و نرخ تبدیل بالا.</p>
+          <div class="service-card__foot">
+            <span class="tag mono" data-i18n="services.uiux.price">از ۱۵ میلیون تومان</span>
+            <a href="#contact" class="link-arrow" data-i18n="services.cta.inquiry">استعلام قیمت</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-card__icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7.5" r="1" fill="currentColor"/><circle cx="7" cy="16.5" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3 data-i18n="services.net.title">مهندسی شبکه و امنیت سرور</h3>
+          <p data-i18n="services.net.desc">پیکربندی سرور، سخت‌سازی امنیتی، مانیتورینگ و مقاوم‌سازی زیرساخت در برابر تهدیدات واقعی.</p>
+          <div class="service-card__foot">
+            <span class="tag mono" data-i18n="services.net.price">پروژه‌محور</span>
+            <a href="#contact" class="link-arrow" data-i18n="services.cta.inquiry">استعلام قیمت</a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-card__icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v4M12 18v4M22 12h-4M6 12H2M19 5l-2.8 2.8M7.8 16.2 5 19M19 19l-2.8-2.8M7.8 7.8 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="services.ai.title">اتوماسیون و هوش مصنوعی</h3>
+          <p data-i18n="services.ai.desc">ربات‌های تلگرام و واتساپ، پایپ‌لاین‌های اتوماسیون n8n و ادغام مدل‌های هوش مصنوعی در فرآیندهای کسب‌وکار.</p>
+          <div class="service-card__foot">
+            <span class="tag mono" data-i18n="services.ai.price">قابل مذاکره</span>
+            <a href="#contact" class="link-arrow" data-i18n="services.cta.start">شروع همکاری</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. TECH STACK ============ -->
+  <section class="section section--tight stack-section" id="skills">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="stack.eyebrow">// اکوسیستم فنی</span>
+        <h2 class="section__title" data-i18n="stack.title">هر آنچه برای ساخت یک محصول کامل لازم است</h2>
+        <p class="section__subtitle" data-i18n="stack.subtitle">از زبان‌های برنامه‌نویسی تا زیرساخت، شبکه، امنیت و هوش مصنوعی — یک مهندس، یک اکوسیستم کامل.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.lang">زبان‌های برنامه‌نویسی</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Python</span><span class="pill">Go</span><span class="pill">JavaScript</span>
+            <span class="pill">TypeScript</span><span class="pill">PHP</span><span class="pill">HTML5</span>
+            <span class="pill">CSS3</span><span class="pill">Bash / Shell</span><span class="pill">SQL</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.backend">بک‌اند و فریمورک‌ها</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">FastAPI</span><span class="pill">Flask</span><span class="pill">Django</span>
+            <span class="pill">Node.js</span><span class="pill">REST API</span><span class="pill">GraphQL</span>
+            <span class="pill">Authentication</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.frontend">فرانت‌اند و طراحی</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">React</span><span class="pill">Next.js</span><span class="pill">Tailwind CSS</span>
+            <span class="pill">Responsive UI</span><span class="pill">Figma</span><span class="pill">UI/UX Design</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.db">پایگاه‌داده</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">MongoDB</span>
+            <span class="pill">Redis</span><span class="pill">Firebase</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.devops">دواپس و زیرساخت</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Linux (Ubuntu/CentOS/Debian)</span><span class="pill">Docker</span><span class="pill">Kubernetes</span>
+            <span class="pill">Nginx</span><span class="pill">Git / GitHub</span><span class="pill">CI/CD</span><span class="pill">Prometheus / Grafana</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.network">شبکه و امنیت</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Firewall (UFW / iptables)</span><span class="pill">SSL/TLS</span><span class="pill">VPN / WireGuard</span>
+            <span class="pill">DNS Management</span><span class="pill">Cloudflare</span><span class="pill">Server Hardening</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.ai">هوش مصنوعی و اتوماسیون</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">OpenAI / Gemini API</span><span class="pill">Prompt Engineering</span><span class="pill">n8n Workflows</span>
+            <span class="pill">Telegram Bot API</span><span class="pill">WhatsApp Business API</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3 data-i18n="stack.cat.cloud">ابر و پلتفرم‌ها</h3>
+          <div class="pill-row">
+            <span class="pill pill--accent">Google Cloud Platform</span><span class="pill">Hetzner</span><span class="pill">Hostinger</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPANIES / COLLABORATIONS ============ -->
+  <section class="section section--tight companies-section">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="companies.eyebrow">// همکاری‌ها</span>
+        <h2 class="section__title" data-i18n="companies.title">شرکت‌ها و تیم‌هایی که با آن‌ها همکاری کرده‌ام</h2>
+      </div>
+      <div class="companies-grid">
+        <div class="company-card reveal">
+          <h3>زیبا طرح فراز</h3>
+          <p><span class="mono">Bandar Abbas</span> · <span data-i18n="companies.faraz.role">برنامه‌نویسی فول‌استک</span></p>
+        </div>
+        <div class="company-card reveal">
+          <h3>نیرو موتور</h3>
+          <p><span class="mono">Tehran</span> · <span data-i18n="companies.niromotor.role">شبکه و امنیت</span></p>
+        </div>
+        <div class="company-card reveal">
+          <h3 data-i18n="companies.amoozical.name">استارتاپ آموزیکال</h3>
+          <p data-i18n="companies.amoozical.role">توسعه پلتفرم</p>
+        </div>
+        <div class="company-card reveal">
+          <h3>ICY Remix</h3>
+          <p data-i18n="companies.icyremix.role">توسعه وب و اتوماسیون</p>
+        </div>
+        <div class="company-card reveal">
+          <h3>موسسه نوبند سبز</h3>
+          <p><span class="mono">Bandar Abbas</span> · <span data-i18n="companies.noband.role">راه‌حل‌های دیجیتال</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO VIDEOS ============ -->
+  <section class="section portfolio-section">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="portfolio.eyebrow">// نمونه‌کار ویدیویی</span>
+        <h2 class="section__title" data-i18n="portfolio.title">نگاهی به پروژه‌های طراحی وب</h2>
+        <p class="section__subtitle" data-i18n="portfolio.subtitle">دموی زنده از رابط کاربری و تعامل‌های سایت‌هایی که طراحی و توسعه داده‌ام.</p>
+      </div>
+      <div class="video-grid">
+        <figure class="video-card reveal">
+          <div class="video-card__frame">
+            <video class="video-card__el" muted loop playsinline preload="metadata" poster="assets/video/poster-1.webp" aria-label="نمونه‌کار طراحی وب اول">
+              <source src="assets/video/portfolio-1.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="video-card__mute" aria-label="فعال/غیرفعال کردن صدا" aria-pressed="false">
+              <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19 5 5 19"/></svg>
+              <svg class="icon-unmuted" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm2.5 0a7 7 0 0 1-4 6.3v-2.2a5 5 0 0 0 0-8.2V6.7A7 7 0 0 1 19 12Z"/></svg>
+            </button>
+            <span class="video-card__badge mono">AUTOPLAY</span>
+          </div>
+          <figcaption>
+            <h3 data-i18n="portfolio.v1.title">پروژه طراحی وب‌سایت شرکتی</h3>
+            <p data-i18n="portfolio.v1.desc">طراحی UI/UX کامل + توسعه‌ی فرانت‌اند واکنش‌گرا</p>
+          </figcaption>
+        </figure>
+        <figure class="video-card reveal">
+          <div class="video-card__frame">
+            <video class="video-card__el" muted loop playsinline preload="metadata" poster="assets/video/poster-2.webp" aria-label="نمونه‌کار طراحی وب دوم">
+              <source src="assets/video/portfolio-2.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="video-card__mute" aria-label="فعال/غیرفعال کردن صدا" aria-pressed="false">
+              <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19 5 5 19"/></svg>
+              <svg class="icon-unmuted" width="16" height="16" viewBox="0 0 24 24" style="display:none"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm2.5 0a7 7 0 0 1-4 6.3v-2.2a5 5 0 0 0 0-8.2V6.7A7 7 0 0 1 19 12Z"/></svg>
+            </button>
+            <span class="video-card__badge mono">AUTOPLAY</span>
+          </div>
+          <figcaption>
+            <h3 data-i18n="portfolio.v2.title">پروژه لندینگ‌پیج فروشگاهی</h3>
+            <p data-i18n="portfolio.v2.desc">طراحی + توسعه + بهینه‌سازی سرعت و سئو</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. CASE STUDIES ============ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="cases.eyebrow">// نمونه‌کار</span>
+        <h2 class="section__title" data-i18n="cases.title">از مسئله تا نتیجه‌ی قابل اندازه‌گیری</h2>
+        <p class="section__subtitle" data-i18n="cases.subtitle">نگاهی به نحوه‌ی حل چالش‌های واقعی در پروژه‌های اخیر.</p>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card reveal">
+          <span class="case-card__tag mono" data-i18n="cases.c1.tag">FinTech · اتوماسیون</span>
+          <h3 data-i18n="cases.c1.title">داشبورد رصد تراکنش لحظه‌ای</h3>
+          <dl class="case-card__psr">
+            <div><dt data-i18n="cases.problem">مسئله</dt><dd data-i18n="cases.c1.problem">گزارش‌گیری دستی، تأخیر چند ساعته در تشخیص تراکنش‌های مشکوک.</dd></div>
+            <div><dt data-i18n="cases.solution">راه‌حل</dt><dd data-i18n="cases.c1.solution">پایپ‌لاین real-time با Go و Kubernetes، هشدار خودکار در تلگرام.</dd></div>
+            <div><dt data-i18n="cases.result">نتیجه</dt><dd data-i18n="cases.c1.result">کاهش زمان تشخیص از ۴ ساعت به کمتر از ۳۰ ثانیه.</dd></div>
+          </dl>
+        </article>
+
+        <article class="case-card reveal">
+          <span class="case-card__tag mono" data-i18n="cases.c2.tag">Infrastructure · امنیت</span>
+          <h3 data-i18n="cases.c2.title">سخت‌سازی زیرساخت چند-سروری</h3>
+          <dl class="case-card__psr">
+            <div><dt data-i18n="cases.problem">مسئله</dt><dd data-i18n="cases.c2.problem">حملات brute-force مکرر و پیکربندی ناهماهنگ بین سرورها.</dd></div>
+            <div><dt data-i18n="cases.solution">راه‌حل</dt><dd data-i18n="cases.c2.solution">استانداردسازی با Ansible، فایروال لایه‌ای و مانیتورینگ متمرکز.</dd></div>
+            <div><dt data-i18n="cases.result">نتیجه</dt><dd data-i18n="cases.c2.result">صفر رخنه‌ی موفق در ۹ ماه پس از استقرار.</dd></div>
+          </dl>
+        </article>
+
+        <article class="case-card reveal">
+          <span class="case-card__tag mono" data-i18n="cases.c3.tag">AI · اتوماسیون</span>
+          <h3 data-i18n="cases.c3.title">ربات هوشمند پشتیبانی مشتری</h3>
+          <dl class="case-card__psr">
+            <div><dt data-i18n="cases.problem">مسئله</dt><dd data-i18n="cases.c3.problem">تیم پشتیبانی زیر فشار حجم بالای پیام‌های تکراری.</dd></div>
+            <div><dt data-i18n="cases.solution">راه‌حل</dt><dd data-i18n="cases.c3.solution">ربات تلگرامی مبتنی بر مدل زبانی با اتصال به پایگاه دانش داخلی.</dd></div>
+            <div><dt data-i18n="cases.result">نتیجه</dt><dd data-i18n="cases.c3.result">پاسخ‌گویی خودکار به ۷۰٪ پرسش‌های تکراری.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section section--tight pricing-section" id="pricing">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="pricing.eyebrow">// تعرفه‌ها</span>
+        <h2 class="section__title" data-i18n="pricing.title">هزینه طراحی و توسعه وب‌سایت</h2>
+        <p class="section__subtitle" data-i18n="pricing.subtitle">پلن‌های شفاف و بدون هزینه‌ی پنهان. برای سایر پروژه‌ها (شبکه، امنیت، اتوماسیون) از طریق فرم تماس استعلام بگیرید.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <h3 data-i18n="pricing.starter.name">پایه</h3>
+          <div class="price-card__amount"><span class="mono" data-i18n="pricing.starter.amount">۲۰ میلیون تومان</span></div>
+          <p class="price-card__desc" data-i18n="pricing.starter.desc">مناسب برای کسب‌وکارهایی که به یک وب‌سایت حرفه‌ای و سریع نیاز دارند.</p>
+          <ul class="price-card__list">
+            <li data-i18n="pricing.starter.f1">طراحی مدرن و کاملاً واکنش‌گرا</li>
+            <li data-i18n="pricing.starter.f2">تا ۵ صفحه</li>
+            <li data-i18n="pricing.starter.f3">سئوی پایه (On-Page)</li>
+            <li data-i18n="pricing.starter.f4">فرم تماس عملکردی</li>
+            <li data-i18n="pricing.starter.f5">۲ دور اصلاح</li>
+            <li data-i18n="pricing.starter.f6">۱ ماه پشتیبانی رایگان</li>
+          </ul>
+          <a href="#contact" class="btn btn--ghost" data-i18n="pricing.cta">ثبت درخواست</a>
+        </div>
+
+        <div class="price-card price-card--featured reveal">
+          <span class="price-card__badge" data-i18n="pricing.popular">پرطرفدار</span>
+          <h3 data-i18n="pricing.pro.name">حرفه‌ای</h3>
+          <div class="price-card__amount"><span data-i18n="pricing.from">از</span> <span class="mono" data-i18n="pricing.pro.amount">۳۵ میلیون تومان</span></div>
+          <p class="price-card__desc" data-i18n="pricing.pro.desc">برای برندهایی که می‌خواهند متمایز باشند؛ طراحی کاملاً اختصاصی با امکانات پیشرفته.</p>
+          <ul class="price-card__list">
+            <li data-i18n="pricing.pro.f1">طراحی ۱۰۰٪ اختصاصی UI/UX</li>
+            <li data-i18n="pricing.pro.f2">تا ۱۰ صفحه</li>
+            <li data-i18n="pricing.pro.f3">سئوی فنی و بهینه‌سازی سرعت</li>
+            <li data-i18n="pricing.pro.f4">انیمیشن‌ها و تعامل‌های پیشرفته</li>
+            <li data-i18n="pricing.pro.f5">یکپارچه‌سازی API و درگاه پرداخت</li>
+            <li data-i18n="pricing.pro.f6">۳ ماه پشتیبانی رایگان</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary glow" data-i18n="pricing.cta">ثبت درخواست</a>
+        </div>
+
+        <div class="price-card reveal">
+          <h3 data-i18n="pricing.custom.name">سفارشی</h3>
+          <div class="price-card__amount mono" data-i18n="pricing.custom.amount">متغیر</div>
+          <p class="price-card__desc" data-i18n="pricing.custom.desc">برای پروژه‌های خاص: اپلیکیشن وب، فروشگاه آنلاین، پنل مدیریت، شبکه و امنیت، اتوماسیون AI و...</p>
+          <ul class="price-card__list">
+            <li data-i18n="pricing.custom.f1">مشاوره و تحلیل اولیه رایگان</li>
+            <li data-i18n="pricing.custom.f2">پیشنهاد قیمت شفاف و جزئی</li>
+            <li data-i18n="pricing.custom.f3">توسعه فول‌استک کامل</li>
+            <li data-i18n="pricing.custom.f4">تست امنیتی و عملکرد</li>
+            <li data-i18n="pricing.custom.f5">مستندات فنی کامل</li>
+            <li data-i18n="pricing.custom.f6">پشتیبانی بلندمدت</li>
+          </ul>
+          <a href="#contact" class="btn btn--ghost" data-i18n="services.cta.inquiry">استعلام قیمت</a>
+        </div>
+      </div>
+      <p class="pricing-note" data-i18n="pricing.note">* این تعرفه‌ها مربوط به پروژه‌های طراحی و توسعه وب‌سایت است. برای پروژه‌های شبکه، امنیت، ربات و اتوماسیون هوش مصنوعی از طریق فرم تماس استعلام بگیرید.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. JOURNEY / TIMELINE ============ -->
+  <section class="section" id="journey">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="journey.eyebrow">// مسیر</span>
+        <h2 class="section__title" data-i18n="journey.title">مسیری که تا امروز طی شده</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__date mono">1400</span>
+          <div class="timeline__body">
+            <h3 data-i18n="journey.t1.title">ورود به دنیای برنامه‌نویسی</h3>
+            <p data-i18n="journey.t1.desc">شروع یادگیری جدی برنامه‌نویسی و ادمین سیستم، از پایه تا اجرای پروژه‌های واقعی.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date mono" data-i18n="journey.t2.date">توسعه</span>
+          <div class="timeline__body">
+            <h3 data-i18n="journey.t2.title">تسلط بر فول‌استک و ادمین لینوکس</h3>
+            <p data-i18n="journey.t2.desc">عمیق شدن در معماری بک‌اند، مدیریت سرور و اتوماسیون فرآیندهای زیرساختی.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date mono" data-i18n="journey.t3.date">همکاری‌ شرکتی</span>
+          <div class="timeline__body">
+            <h3 data-i18n="journey.t3.title">فعالیت در «زیبا طرح فراز» و «نیرو موتور»</h3>
+            <p data-i18n="journey.t3.desc">توسعه‌ی فول‌استک در زیبا طرح فراز (بندرعباس) و مسئولیت شبکه و امنیت در نیرو موتور (تهران).</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date mono" data-i18n="journey.t4.date">محتوا</span>
+          <div class="timeline__body">
+            <h3 data-i18n="journey.t4.title">راه‌اندازی استودیو یوتیوب</h3>
+            <p data-i18n="journey.t4.desc">تولید محتوای آموزشی فنی برای جامعه‌ی فارسی‌زبان توسعه‌دهندگان.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 7. THE LAB ============ -->
+  <section class="section section--lab" id="lab">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="lab.eyebrow">// آزمایشگاه</span>
+        <h2 class="section__title" data-i18n="lab.title">آزمایشگاه من</h2>
+        <p class="section__subtitle" data-i18n="lab.subtitle">پروژه‌های متن‌باز، ربات‌های تلگرام و ابزارهایی که منتشر کرده‌ام.</p>
+      </div>
+
+      <div class="lab-grid">
+        <a class="lab-card reveal" href="https://github.com/Amirinventor2010/Amirgeek-Telegram-Bot" target="_blank" rel="noopener">
+          <div class="lab-card__head">
+            <span class="mono lab-card__label">PHP</span>
+            <span class="lab-card__stars mono">★ 5</span>
+          </div>
+          <h3>Amirgeek-Telegram-Bot</h3>
+          <p data-i18n="lab.r1.desc">ربات تلگرامی قدرتمند با سرویس‌های هوش مصنوعی، دانلودر رسانه و پشتیبانی چندزبانه؛ شامل ادغام ChatGPT و اطلاعات لحظه‌ای.</p>
+        </a>
+        <a class="lab-card reveal" href="https://github.com/FNET00bot/FNET00BOT" target="_blank" rel="noopener">
+          <div class="lab-card__head">
+            <span class="mono lab-card__label">HTML</span>
+            <span class="lab-card__stars mono">★ 37</span>
+          </div>
+          <h3>FNET00BOT</h3>
+          <p data-i18n="lab.r2.desc">مخزن جمع‌آوری و مسیریابی کانفیگ‌های V2Ray برای دسترسی آزاد به اینترنت.</p>
+        </a>
+        <a class="lab-card reveal" href="https://github.com/FNET00bot/V2ray-Aggregator-worker-sub" target="_blank" rel="noopener">
+          <div class="lab-card__head">
+            <span class="mono lab-card__label">JavaScript</span>
+            <span class="lab-card__stars mono">★ 14</span>
+          </div>
+          <h3>V2ray-Aggregator-worker-sub</h3>
+          <p data-i18n="lab.r3.desc">اسکریپت Worker برای جمع‌آوری، ادغام و مسیریابی خودکار لینک‌های ساب‌اسکریپشن.</p>
+        </a>
+      </div>
+
+      <div class="lab-cta reveal">
+        <a href="https://github.com/Amirinventor2010" target="_blank" rel="noopener" class="btn btn--ghost glow-border">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.2.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span class="mono">github.com/Amirinventor2010</span>
+        </a>
+        <a href="https://github.com/FNET00bot" target="_blank" rel="noopener" class="btn btn--ghost glow-border">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.2.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span class="mono">github.com/FNET00bot</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. TESTIMONIALS ============ -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="testi.eyebrow">// نظرات</span>
+        <h2 class="section__title" data-i18n="testi.title">آنچه کارفرمایان می‌گویند</h2>
+      </div>
+
+      <div class="testimonials reveal" id="testiTrack" tabindex="0" aria-roledescription="carousel" aria-label="نظرات مشتریان">
+        <div class="testimonials__track" id="testiInner">
+          <blockquote class="testi-card">
+            <p data-i18n="testi.t1.quote">«همکاری با امیر یعنی خیالت از سمت زیرساخت کاملاً راحت باشه. سریع، دقیق و همیشه یک قدم جلوتر از مشکل.»</p>
+            <footer>
+              <strong data-i18n="testi.t1.name">سینا رادفر</strong>
+              <span class="mono" data-i18n="testi.t1.role">مدیرفنی، استارتاپ فین‌تک</span>
+            </footer>
+          </blockquote>
+          <blockquote class="testi-card">
+            <p data-i18n="testi.t2.quote">«تیم امنیتی ما بعد از سخت‌سازی سرورها توسط امیر، دیگه شب‌ها نگران حمله نیست. مستندسازی هم عالی بود.»</p>
+            <footer>
+              <strong data-i18n="testi.t2.name">مریم کاظمی</strong>
+              <span class="mono" data-i18n="testi.t2.role">مدیرعامل، آژانس دیجیتال</span>
+            </footer>
+          </blockquote>
+          <blockquote class="testi-card">
+            <p data-i18n="testi.t3.quote">«ربات اتوماسیونی که ساخت، حجم تیکت‌های تکراری ما رو به شکل چشمگیری کم کرد. حرفه‌ای و متعهد به ددلاین.»</p>
+            <footer>
+              <strong data-i18n="testi.t3.name">علی توکلی</strong>
+              <span class="mono" data-i18n="testi.t3.role">بنیان‌گذار، فروشگاه آنلاین</span>
+            </footer>
+          </blockquote>
+        </div>
+        <div class="testimonials__dots" id="testiDots" role="tablist" aria-label="اسلایدهای نظرات"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. FAQ ============ -->
+  <section class="section section--tight">
+    <div class="container container--narrow">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="faq.eyebrow">// پرسش‌های متداول</span>
+        <h2 class="section__title" data-i18n="faq.title">قبل از شروع، این‌ها را بدانید</h2>
+      </div>
+
+      <div class="accordion reveal" id="accordion">
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span data-i18n="faq.q1.q">فرآیند شروع یک پروژه چطور است؟</span>
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p data-i18n="faq.q1.a">بعد از تکمیل فرم تماس، در کمتر از ۴۸ ساعت جلسه‌ی بررسی نیاز برگزار می‌شود؛ سپس پیشنهاد فنی و زمان‌بندی ارسال می‌شود.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span data-i18n="faq.q2.q">آیا پروژه‌های کوچک هم می‌پذیرید؟</span>
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p data-i18n="faq.q2.a">بله، از اسکریپت‌های اتوماسیون کوچک تا زیرساخت‌های پیچیده‌ی چندسروری؛ اندازه‌ی پروژه مهم نیست، کیفیت اجرا مهم است.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span data-i18n="faq.q3.q">پشتیبانی پس از تحویل چگونه است؟</span>
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p data-i18n="faq.q3.a">هر پروژه با یک دوره‌ی پشتیبانی رایگان تحویل داده می‌شود؛ پس از آن قرارداد نگهداری ماهانه در دسترس است.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span data-i18n="faq.q4.q">آیا به‌صورت ریموت با تیم‌های خارج از ایران هم همکاری می‌کنید؟</span>
+            <span class="accordion__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion__panel">
+            <p data-i18n="faq.q4.a">بله، بخش زیادی از پروژه‌های فعلی به‌صورت کاملاً ریموت با هماهنگی زمانی مناسب انجام می‌شود.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. ULTIMATE CTA ============ -->
+  <section class="final-cta reveal" id="contactCta">
+    <div class="container">
+      <div class="final-cta__box">
+        <div class="final-cta__glow" aria-hidden="true"></div>
+        <h2 data-i18n="finalCta.title">پروژه بعدی شما، شاهکار بعدی ماست.</h2>
+        <p data-i18n="finalCta.subtitle">فرم هوشمند را پر کنید تا در کمتر از ۴۸ ساعت پاسخ بگیرید.</p>
+        <a href="#contact" class="btn btn--primary btn--lg glow" data-i18n="finalCta.button">ورود به فرم هوشمند</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow mono" data-i18n="contact.eyebrow">// تماس با من</span>
+        <h2 class="section__title" data-i18n="contact.title">پروژه بعدی‌تان را شروع کنیم</h2>
+        <p class="section__subtitle" data-i18n="contact.subtitle">فرم زیر را پر کنید یا مستقیماً از طریق کانال‌های ارتباطی با من در تماس باشید.</p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Contact channel cards -->
+        <div class="contact-channels reveal">
+          <a class="contact-channel contact-channel--preferred" href="https://t.me/Amirdfx" target="_blank" rel="noopener">
+            <span class="contact-channel__badge" data-i18n="contact.preferred">پیشنهادی</span>
+            <span class="contact-channel__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M22.5 3 2.7 10.7c-1.3.5-1.3 1.3-.2 1.6l5 1.6 1.9 5.9c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8L23.9 4.3c.3-1.3-.5-1.9-1.4-1.3ZM8.6 13.6l10-6.3c.5-.3.9-.1.6.3l-8.5 7.7-.3 3.3-1.3-3.6Z"/></svg>
+            </span>
+            <span class="contact-channel__label" data-i18n="contact.telegram">تلگرام</span>
+            <span class="contact-channel__value mono">@Amirdfx</span>
+          </a>
+
+          <a class="contact-channel contact-channel--preferred" href="mailto:amirgeektech@gmail.com">
+            <span class="contact-channel__badge" data-i18n="contact.preferred">پیشنهادی</span>
+            <span class="contact-channel__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="contact-channel__label" data-i18n="contact.email">ایمیل</span>
+            <span class="contact-channel__value mono">amirgeektech@gmail.com</span>
+          </a>
+
+          <a class="contact-channel" href="https://wa.me/967820403122" target="_blank" rel="noopener">
+            <span class="contact-channel__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4c-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.5c-.1 0-.4 0-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.1 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg>
+            </span>
+            <span class="contact-channel__label" data-i18n="contact.whatsapp">واتساپ</span>
+            <span class="contact-channel__value mono">+967 820 403 122</span>
+          </a>
+
+          <div class="contact-note">
+            <p data-i18n="contact.note">پاسخ‌گویی معمولاً در کمتر از ۴۸ ساعت انجام می‌شود. برای پروژه‌های فوری، تلگرام سریع‌ترین راه است.</p>
+          </div>
+        </div>
+
+        <!-- Project request form -->
+        <form class="contact-form reveal" id="projectForm" novalidate>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fName" data-i18n="form.name">نام و نام خانوادگی *</label>
+              <input type="text" id="fName" name="name" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label for="fPhone" data-i18n="form.phone">شماره تماس / واتساپ *</label>
+              <input type="tel" id="fPhone" name="phone" required autocomplete="tel" placeholder="09123456789">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fEmail" data-i18n="form.email">ایمیل</label>
+              <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="example@email.com">
+            </div>
+            <div class="form-field">
+              <label for="fType" data-i18n="form.type">نوع پروژه *</label>
+              <select id="fType" name="type" required>
+                <option value="" disabled selected data-i18n="form.choose">انتخاب کنید...</option>
+                <option data-i18n="form.type.web">توسعه وب و اپلیکیشن</option>
+                <option data-i18n="form.type.uiux">طراحی UI/UX</option>
+                <option data-i18n="form.type.net">شبکه و امنیت سرور</option>
+                <option data-i18n="form.type.ai">اتوماسیون و هوش مصنوعی</option>
+                <option data-i18n="form.type.other">سایر</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fBudget" data-i18n="form.budget">بودجه‌ی تقریبی</label>
+              <select id="fBudget" name="budget">
+                <option value="" disabled selected data-i18n="form.choose">انتخاب کنید...</option>
+                <option data-i18n="form.budget.b1">زیر ۲۰ میلیون تومان</option>
+                <option data-i18n="form.budget.b2">۲۰ تا ۳۵ میلیون تومان</option>
+                <option data-i18n="form.budget.b3">بالای ۳۵ میلیون تومان</option>
+                <option data-i18n="form.budget.b4">هنوز مشخص نیست</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fTimeline" data-i18n="form.timeline">زمان‌بندی مورد نظر</label>
+              <select id="fTimeline" name="timeline">
+                <option value="" disabled selected data-i18n="form.choose">انتخاب کنید...</option>
+                <option data-i18n="form.timeline.t1">فوری</option>
+                <option data-i18n="form.timeline.t2">تا ۱ ماه</option>
+                <option data-i18n="form.timeline.t3">۱ تا ۳ ماه</option>
+                <option data-i18n="form.timeline.t4">انعطاف‌پذیر</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="fDesc" data-i18n="form.desc">توضیحات پروژه *</label>
+            <textarea id="fDesc" name="description" rows="4" required data-i18n="form.desc.ph" placeholder="لطفاً به‌طور کامل توضیح دهید چه چیزی نیاز دارید و چه ویژگی‌هایی مد نظرتان هست..."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="fExtra" data-i18n="form.extra">توضیحات اضافه (اختیاری)</label>
+            <textarea id="fExtra" name="extra" rows="3" data-i18n="form.extra.ph" placeholder="نکته‌ی دیگری هست که فکر می‌کنید مهم است؟ اینجا بنویسید..."></textarea>
+          </div>
+
+          <label class="form-check">
+            <input type="checkbox" id="fNda" name="nda">
+            <span data-i18n="form.nda">درخواست قرارداد محرمانگی (NDA) دارم</span>
+          </label>
+
+          <p class="form-hint" data-i18n="form.hint">درخواست شما مستقیم برای من ارسال می‌شود. اگر فایل یا مستنداتی دارید، می‌توانید مستقیماً از طریق تلگرام یا ایمیل برایم بفرستید.</p>
+
+          <button type="submit" class="btn btn--primary btn--lg glow" data-i18n="form.submit">ارسال درخواست پروژه ←</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite">
+            <span class="form-status__icon" id="formStatusIcon"></span>
+            <span id="formStatusText"></span>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+
+    <div class="footer__brand">
+      <a href="#home" class="logo logo--footer" aria-label="AmirGeek">
+        <span class="logo__mark" aria-hidden="true">
+          <img src="assets/images/avatar-logo.webp" alt="" width="36" height="36">
+        </span>
+        <span class="logo__text">Amir<span class="logo__accent">Geek</span></span>
+      </a>
+      <p data-i18n="footer.tagline">توسعه‌دهنده فول‌استک، مهندس هوش مصنوعی و اتوماسیون، متخصص شبکه و امنیت.</p>
+      <a class="footer__email mono" href="mailto:amirgeektech@gmail.com">amirgeektech@gmail.com</a>
+    </div>
+
+    <nav class="footer__col" aria-label="نقشه سایت">
+      <h4 data-i18n="footer.sitemap">نقشه سایت</h4>
+      <ul>
+        <li><a href="#home" data-i18n="nav.home">خانه</a></li>
+        <li><a href="#expertise" data-i18n="nav.expertise">تخصص‌ها</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">پروژه‌ها</a></li>
+        <li><a href="#lab" data-i18n="nav.lab">آزمایشگاه</a></li>
+        <li><a href="#journey" data-i18n="nav.journey">مسیر</a></li>
+        <li><a href="donation.html" data-i18n="footer.support">حمایت از من</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h4 data-i18n="footer.social">شبکه‌های اجتماعی</h4>
+      <ul class="footer__social">
+        <li>
+          <a href="https://instagram.com/amirgeektech" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/></svg>
+            <span>Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://youtube.com/@amirgeektech" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12Z"/></svg>
+            <span>YouTube</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://t.me/AmirGeekTech" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M22.5 3 2.7 10.7c-1.3.5-1.3 1.3-.2 1.6l5 1.6 1.9 5.9c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8L23.9 4.3c.3-1.3-.5-1.9-1.4-1.3ZM8.6 13.6l10-6.3c.5-.3.9-.1.6.3l-8.5 7.7-.3 3.3-1.3-3.6Z"/></svg>
+            <span>Telegram</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer__bottom container">
+    <p class="mono" data-i18n="footer.copyright">© {year} AmirGeek — امیرمحمد محمدی. تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
